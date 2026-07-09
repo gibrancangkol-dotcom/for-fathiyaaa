@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu Princess kecil</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9ec4,#ffd6e8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:320px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h1{
+    color:#ff4d88;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#ff4d88;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#pesan{
+    margin-top:20px;
+    font-size:18px;
+    color:#333;
+    min-height:60px;
+}
+
+.heart{
+    position:fixed;
+    color:red;
+    font-size:25px;
+    animation:naik 4s linear forwards;
+}
+
+@keyframes naik{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>hai, princesss kecilll</h1>
+    <p>pencet tombol di bawah ya...</p>
+
+    <button onclick="romantis()">pencet akuuu</button>
+
+    <div id="pesan"></div>
+</div>
+
+<script>
+
+const kata = [
+"Semoga hari kamu berjalan lancar ya.",
+"Kalau lagi capek, jangan lupa istirahat.",
+"Jangan terlalu keras sama diri sendiri. Kamu juga butuh istirahat.",
+"Terima kasih ya, udah jadi bagian dari hariku.",
+"Kalau hari ini berat, semoga besok terasa lebih ringan.",
+"Senyum kamu itu sederhana, tapi efeknya nggak sederhana.",
+"Aku suka ngobrol sama kamu. Rasanya selalu nyaman.",
+"Semoga apa yang lagi kamu usahain berjalan sesuai harapan.",
+"Aku senang bisa kenal sama kamu.",
+"Semoga hari ini kamu punya alasan buat senyum.",
+"Aku nggak minta banyak. Semoga kamu selalu baik-baik aja.",
+"Kadang hari terasa lebih enak cuma karena sempat ngobrol sama kamu.",
+"Kamu nggak harus sempurna buat bikin orang nyaman.",
+"Jangan lupa jaga kesehatan. Kamu berharga buat banyak orang.",
+"Kalau lagi butuh istirahat, istirahat aja. Dunia nggak bakal kabur.",
+"Semoga hal-hal kecil hari ini bisa bikin kamu bahagia.",
+"Ngobrol sama kamu selalu jadi bagian yang aku tunggu.",
+"Intinya... jaga diri baik-baik ya. Udah ini terakhir, kalo di pencet lagi bakal ngulang kata kata sebelumnya. makasih incesss udah effort baca sampe akhir.😊"
+];
+
+let index = 0;
+
+function romantis() {
+    document.getElementById("pesan").innerHTML = kata[index];
+
+    index++;
+
+    if (index >= kata.length) {
+        index = 0; // balik lagi ke awal
+    }
+
+    for (let i = 0; i < 20; i++) {
+        hati();
+    }
+}
+
+function hati(){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top="100vh";
+    h.style.fontSize=(20+Math.random()*30)+"px";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>{
+        h.remove();
+    },4000);
+}
+
+</script>
+
+</body>
+</html>
